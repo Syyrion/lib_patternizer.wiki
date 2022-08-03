@@ -5,7 +5,7 @@
 For non-communative operations, the operation is performed on the second popped number using the first (`a b -` is `a - b`).
 
 * `0 1 2 3`  
-  Any number by itself pushes that number to the stack. Floating point numbers are also accepted 
+  Any number by itself pushes that number to the stack. Floating point numbers are also accepted.
 
 * `+`  
   Pops two numbers, adds them, and pushes the result.
@@ -55,7 +55,7 @@ Before and after snapshots of the stack are shown as `( <before> - <after> )`
   `( a b - a b a )`
 
 * `roll`  
-  Pops two values. The second is the depth and the first is the amount of times to roll the stack. A negative depth value will start indexing from the bottom of the stack. A negative repeat value will roll the stack in the opposite direction.  
+  Pops two numbers: The first value popped is the number of times to roll the stack and the second is the depth. A negative depth value will start indexing from the bottom of the stack. A negative roll value will roll the stack in the opposite direction.  
   `( a b c d 4 1 - b c d a )`  
   `( a b c d 4 2 - c d a b )`  
   `( a b c d 4 3 - d a b c )`  
@@ -64,14 +64,14 @@ Before and after snapshots of the stack are shown as `( <before> - <after> )`
 
 # Logic
 
-Logic operators push 1 if true, 0 if false. If a number is not 0 it is considered as true.
+Logic operators push 1 if true, 0 if false. Any number that is not 0 is true.
 
 
 * `==`  
   Equality.
 
 * `!=`  
-  Equality.
+  Inequality.
 
 * `>`  
   Greater than.
@@ -271,4 +271,4 @@ These variables are automatically initialized but can be modified.
   
 
 * `call:<char>`  
-  Creates a function event for the first character after the colon. First a number is popped to indicate how many arguments the function should recieve. Then that many numbers are popped and saved for later use with the function call. Arguments are passed to the function in the reverse order in which they were popped. (i.e. the first popped number is the last argument and vice versa.)
+  Creates a function event for the first character after the colon. First, a number is popped to indicate how many arguments the function should recieve. Then that many numbers are popped and saved for later use with the function call. Arguments are passed to the function in the reverse order in which they were popped i.e. the first popped number is the last argument and vice versa.
