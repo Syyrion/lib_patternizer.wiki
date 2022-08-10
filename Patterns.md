@@ -94,7 +94,7 @@ In this example, there are no characters before the pipe which simply means that
 
 ## Divisions
 
-The combination of a non-looping and looping group is referred to as a [*division*](#division). In the previous examples, there has only been one division. However, having only one division is still fairly limiting so p-strings can have multiple divisions where groups can act independently.
+The combination of a non-looping and looping group is referred to as a [*division*](#division). In the previous examples, there has only been one division. However, having only one division is still fairly limiting, so p-strings can have multiple divisions where groups can act independently.
 
 Below is a barrage where the gap is on the opposite side of the pivot:
 
@@ -104,7 +104,7 @@ Below is a barrage where the gap is on the opposite side of the pivot:
     <img src="images/oppositebarrage.png" height="450">
 </p>
 
-This would be impossible to produce with a single division, but with two divisions it is possible:
+It would be impossible to produce a generalized solution with a single division, but with two divisions it is possible:
 
 ```
 |.-_|. OR |.+_|.
