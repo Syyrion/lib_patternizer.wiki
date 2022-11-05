@@ -1,4 +1,4 @@
-**Patternizer v0.17**
+**Patternizer v0.18**
 
 # Math
 
@@ -51,21 +51,21 @@ Before and after snapshots of the stack are shown as `( <before> - <after> )`
   `( a b - b a )`
 
 * `over`  
-  Duplicates the value under the value on top of the stack and pushes it to the stack.  
+  Duplicates the value under the value on top of the stack.  
   `( a b - a b a )`
 
 * `roll`  
-  Pops two numbers: The first value popped is the number of times to roll the stack and the second is the depth. A negative depth value will start indexing from the bottom of the stack. A negative roll value will roll the stack in the opposite direction.  
+  Pops two numbers: The first value popped is the number of times to roll the stack and the second is the depth. A negative depth value will start indexing from the bottom of the stack. A negative roll value will roll the stack in the opposite direction. If either argument is 0, nothing happens.  
   `( a b c d 4 1 - b c d a )`  
-  `( a b c d 4 2 - c d a b )`  
-  `( a b c d 4 3 - d a b c )`  
-  `( a b c d 4 -1 - d a b c )`  
-  `( a b c d 3 1 - a c d b )`
+  `( a b c d 3 1 - a c d b )`  
+  `( a b c d 3 -1 - a d b c )`  
+  `( a b c d -1 1 - b c d a )`
 
-# Logic
+# Boolean Operators
 
-Logic operators push 1 if true, 0 if false. Any number that is not 0 is true.
+Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 
+## Comparison
 
 * `==`  
   Equality.
@@ -84,6 +84,8 @@ Logic operators push 1 if true, 0 if false. Any number that is not 0 is true.
 
 * `<=`  
   Less than or equal to.
+
+## Logical
 
 * `or`  
   Logical or.
@@ -116,8 +118,6 @@ Logic operators push 1 if true, 0 if false. Any number that is not 0 is true.
 
 ## Read only
 
-These variables are automatically initialized and cannot be changed.
-
 * `$sides`  
   Pushes the current side count to the stack.
 
@@ -125,7 +125,7 @@ These variables are automatically initialized and cannot be changed.
   Pushes the current side count divided by 2 (unrounded).
 
 * `$th`  
-  Pushes 40 to the stack.
+  Pushes `THICKNESS` to the stack.
 
 * `$idealth`  
   Pushes the ideal thickness to the stack.
@@ -136,40 +136,20 @@ These variables are automatically initialized and cannot be changed.
 * `$sperpr`  
   Pushes the seconds per player rotation.
 
-
-## Process
-
-These variables are automatically initialized but can be modified.
-
 * `$abs`  
   Pushes the absolute pivot to the stack. Initialized to a random side [0, `$sides`).
-
-* `=abs`  
-  Sets the absolute pivot. This usually isn't recommended to do in the middle of a script as this variable serves as an anchor point for most other calculations.
 
 * `$rel`  
   Pushes the relative pivot to the stack. Initialized to 0.
 
-* `=rel`  
-  Sets the relative pivot. Beware as this ignores the mirror variable so using this may cause unexpected results. Use `rmv` instead.
-
 * `$rof`  
   Pushes the relative offset to the stack. Initialized to 0.
-
-* `=rof`  
-  Sets the relative offset.
 
 * `$mirror`  
   Pushes the mirror value to the stack (either 1 or -1). Initialised to 1 or -1.
 
-* `=mirror`  
-  Pops the top value. If it's false, `$mirror` is set to 1, otherwise -1.
-
 * `$tolerance`  
   Pushes the tolerance to the stack. Initialized to 4.
-
-* `=tolerance`  
-  Sets the tolerance. This is usually a small value to prevent seams from forming in patterns. 
 
 # Functions
 
@@ -244,8 +224,14 @@ These variables are automatically initialized but can be modified.
 ## Timeline
 
 * `h:<pattern>`  
-  Pops the top two numbers on the stack. The first number is the position; the second is the absolute thickness. Adds a wall creation event to the timeline. This function does not add the tolerance value to the thickness.
+  Pops the top two numbers on the stack. The first number is the position; the second is the absolute thickness. Adds a wall creation event to the timeline.
+
+* `t:<pattern>`  
+  Same as above but adds the tolerance value to the thickness.
   
+* `p:<pattern>`  
+  Same as above but also delays the timeline by the amount of time it takes for the wall to travel its full thickness. (This delay ignores the tolerance value.) Generally the default choice for generating patterns.
+
 * `sleep`  
   Accepts a duration in seconds and adds a wait event to the timeline.
 
@@ -266,9 +252,5 @@ These variables are automatically initialized but can be modified.
   $sperpr * sleep
   ```
 
-* `p:<pattern>`  
-  The combination of `h:<pattern>` and `thsleep`. Generally the default choice for generating walls.
-  
-
 * `call:<char>`  
-  Creates a function event for the first character after the colon. First, a number is popped to indicate how many arguments the function should recieve. Then that many numbers are popped and saved for later use with the function call. Arguments are passed to the function in the reverse order in which they were popped i.e. the first popped number is the last argument and vice versa.
+  Creates a function event for the first character after the colon. First, a number is popped to indicate how many arguments the function should recieve. Then that many numbers are popped and saved for later use with the function call. Arguments are passed to the function in the reverse order in which they were popped i.e. the first popped number is the last argument of the called function and vice versa.
