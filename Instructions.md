@@ -6,8 +6,7 @@
   - [Comparison](#comparison)
   - [Logical](#logical)
 - [Control flow](#control-flow)
-- [Variables](#variables)
-  - [Read only](#read-only)
+- [Global Variables](#global-variables)
 - [Functions](#functions)
   - [Positioning](#positioning)
   - [Thickness](#thickness)
@@ -128,9 +127,7 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 * `return`  
   Stops the program. The stack is the output.
 
-# Variables
-
-## Read only
+# Global Variables
 
 * `$sides`  
   Pushes the side count. Constant after initialization. Initialized to `Patternizer.sides:get()`. The default is the current side count.
@@ -170,19 +167,7 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 ## Positioning
 
 * `rmv`  
-  Pops the top value of the stack and moves the relative pivot by that amount. Also updates the relative offset. This is the preferred method to modify the relative pivot.  
-
-  Equivalent to:
-  
-  ```
-  dup abs dup $sides $hsides 3 1 roll
-
-  < if swap -
-  else drop
-  end
-
-  =rof $mirror * $rel + $sides %
-  ```
+  Pops the top value of the stack and moves the relative pivot by that amount. Also updates the relative offset with the rotational side distance between the new position and old position. (This is not necessarily equal to the argument passed to `rmv`.) This is the preferred method to modify the relative pivot.
 
 * `a`  
   Pushes the absolute position (for consistency).  
