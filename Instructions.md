@@ -1,5 +1,19 @@
 **Patternizer v0.18**
 
+- [Math](#math)
+- [Stack Operations](#stack-operations)
+- [Boolean Operators](#boolean-operators)
+  - [Comparison](#comparison)
+  - [Logical](#logical)
+- [Control flow](#control-flow)
+- [Variables](#variables)
+  - [Read only](#read-only)
+- [Functions](#functions)
+  - [Positioning](#positioning)
+  - [Thickness](#thickness)
+  - [Timeline](#timeline)
+- [Other](#other)
+
 # Math
 
 For non-communative operations, the operation is performed on the second popped number using the first (`a b -` is `a - b`).

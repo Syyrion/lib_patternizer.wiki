@@ -1,5 +1,18 @@
 **A brief introduction to Stackup**
 
+- [Introduction](#introduction)
+- [Syntax](#syntax)
+  - [Basics](#basics)
+  - [Arithmetic](#arithmetic)
+  - [Logic](#logic)
+  - [Control Flow](#control-flow)
+  - [Patterns](#patterns)
+    - [\#restrict Preprocessor](#restrict-preprocessor)
+  - [Lua Interop](#lua-interop)
+  - [Comments](#comments)
+
+# Introduction
+
 Stackup is a procedural, [stack-oriented](https://en.wikipedia.org/wiki/Stack-oriented_programming), [RPN](https://en.wikipedia.org/wiki/Reverse_Polish_notation) scripting language designed specifically for the quick creation and prototyping of patterns. Stackup has been made as barebones as possible and lacks most features of typical languages. There is only one type: numbers, which behave exactly like Lua numbers. There are no functions and no variables except for a few predefined globals.
 
 # Syntax
