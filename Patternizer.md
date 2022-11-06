@@ -1,10 +1,25 @@
 **A list of all functions and methods in Patternizer**
 
+- [Parameters](#parameters)
 - [Methods and Functions](#methods-and-functions)
   - [Compiler](#compiler)
   - [Interpreters](#interpreters)
   - [Pattern Spawner](#pattern-spawner)
   - [Timeline](#timeline)
+
+# Parameters
+
+* `Patternizer.timeline`  
+  This is a Keyframe Class from lib_sliders.
+
+* `Patternizer.sides`  
+  A numerical Cascade class. Contains the number that `$sides` is initialized to when using Stackup. Defaults to the current side count.
+
+* `Patternizer.mirroring`
+  A boolean Cascade class. Determines whether random mirroring is enabled. Defaults to true.
+
+* `Patternizer.tolerance`  
+  A numerical Cascade class. A thickness value that is added to walls to prevent seams from forming. Defaults to 4.
 
 # Methods and Functions
 

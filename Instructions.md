@@ -133,22 +133,22 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 ## Read only
 
 * `$sides`  
-  Pushes the current side count to the stack.
+  Pushes the side count. Constant after initialization. Initialized to `Patternizer.sides:get()`. The default is the current side count.
 
 * `$hsides`  
-  Pushes the current side count divided by 2 (unrounded).
+  Pushes `$sides` divided by 2 (unrounded).
 
 * `$th`  
   Pushes `THICKNESS` to the stack.
 
 * `$idealth`  
-  Pushes the ideal thickness to the stack.
+  Pushes the ideal thickness to the stack. Constant after initialization. Depends on the speed and difficulty multipliers.
 
 * `$idealdl`  
-  Pushes the ideal delay to the stack.
+  Pushes the ideal delay to the stack. Constant after initialization. Depends on the speed and difficulty multipliers.
 
 * `$sperpr`  
-  Pushes the seconds per player rotation.
+  Pushes the seconds per player rotation (constant).
 
 * `$abs`  
   Pushes the absolute pivot to the stack. Initialized to a random side [0, `$sides`).
@@ -163,7 +163,7 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
   Pushes the mirror value to the stack (either 1 or -1). Initialised to 1 or -1.
 
 * `$tolerance`  
-  Pushes the tolerance to the stack. Initialized to 4.
+  Pushes the tolerance to the stack. Initialized to `Patternizer.tolerance:get()`. The default is 4.
 
 # Functions
 
