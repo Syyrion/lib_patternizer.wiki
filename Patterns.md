@@ -53,7 +53,7 @@ Utilizing string interpretation, P-Strings can represent even complex patterns w
 > **Note:** In all ring examples, the pivot side is highlighted red and the direction of spawning is indicated by the arrow.
 
 <p align="center">
-    <img src="images/barrage.png" height="450">
+    <img src="images/barrage.png" height="300">
 </p>
 
 
@@ -80,7 +80,7 @@ Another common ring is the alt-barrage which can be represented as:
 ```
 
 <p align="center">
-    <img src="images/alt.png" height="450">
+    <img src="images/alt.png" height="300">
 </p>
 
 In this example, there are no characters before the pipe which simply means that there is not a non-repeating group.
@@ -101,7 +101,7 @@ Below is a barrage where the gap is on the opposite side of the pivot:
 > **Note:** There are two arrows to illustrate the divisions.
 
 <p align="center">
-    <img src="images/oppositebarrage.png" height="450">
+    <img src="images/oppositebarrage.png" height="300">
 </p>
 
 It would be impossible to produce a generalized solution with a single division, but with two divisions it is possible:
@@ -127,7 +127,7 @@ A minus rounds down, making the first division the smaller of the two.
 |.-_|.
 ```
 <p align="center">
-    <img src="images/pentafloor.png" height="450">
+    <img src="images/pentafloor.png" height="300">
 </p>
 
 A plus rounds up, making the first division the larger of the two.
@@ -136,7 +136,7 @@ A plus rounds up, making the first division the larger of the two.
 |.+_|.
 ```
 <p align="center">
-    <img src="images/pentaceil.png" height="450">
+    <img src="images/pentaceil.png" height="300">
 </p>
 
 In short, a minus will always shrink the division to its left and grow the division to its right if neccessary. A plus does the opposite.
@@ -148,7 +148,7 @@ A tilde can be placed in front of a p-string to mirror it. This causes the p-str
 |.-.
 ```
 <p align="center">
-    <img src="images/halfright.png" height="450">
+    <img src="images/halfright.png" height="300">
 </p>
 
 To face the opening downwards, we could rewrite the p-string or simply mirror what we already have:
@@ -158,7 +158,7 @@ To face the opening downwards, we could rewrite the p-string or simply mirror wh
 ~|.-.
 ```
 <p align="center">
-    <img src="images/halfleft.png" height="450">
+    <img src="images/halfleft.png" height="300">
 </p>
 
 When using Stackup there is a global mirror state which applies to all patterns. It is randomly initialized whenever a pattern is called. This prevents the need to create separate left-handed and right-handed versions of patterns.
