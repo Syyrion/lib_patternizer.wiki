@@ -58,7 +58,7 @@ Utilizing string interpretation, P-Strings can represent even complex patterns w
 
 
 
-An obvious approach is to have one character represent a wall and another represent a gap and create them in order, clockwise around the shape:
+An obvious (albeit naive) approach is to have one character represent a wall and another represent a gap and create them in order, clockwise around the shape:
 
 ```
 _.....
@@ -71,7 +71,7 @@ However, this is not very elegant as we would have to manually specify every wal
 ```
 _|.
 ```
-Any [_group_](#group) placed before the pipe is spawned only once. Any group placed after the pipe is looped indefinitely until the shape is filled. This p-string is almost identical to the one above except that it has the advantage that it generalizes to any side count.
+Any [*group*](#group) placed before the pipe is spawned only once. Any group placed after the pipe is looped indefinitely until the shape is filled. This p-string is almost identical to the one above except that it has the advantage that it generalizes to any side count.
 
 Another common ring is the alt-barrage which can be represented as:
 

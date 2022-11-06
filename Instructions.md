@@ -36,30 +36,30 @@ For non-communative operations, the operation is performed on the second popped 
 
 # Stack Operations
 
-Before and after snapshots of the stack are shown as `( <before> - <after> )`
+Before and after snapshots of the stack are shown as `( <before> -- <after> )`
 
 * `dup`  
   Duplicates the top value of the stack.  
-  `( a - a a )`
+  `( a -- a a )`
 
 * `drop`  
   Deletes the top value of the stack.  
-  `( a - )`
+  `( a -- )`
 
 * `swap`  
   Swaps the top two values of the stack.  
-  `( a b - b a )`
+  `( a b -- b a )`
 
 * `over`  
   Duplicates the value under the value on top of the stack.  
-  `( a b - a b a )`
+  `( a b -- a b a )`
 
 * `roll`  
   Pops two numbers: The first value popped is the number of times to roll the stack and the second is the depth. A negative depth value will start indexing from the bottom of the stack. A negative roll value will roll the stack in the opposite direction. If either argument is 0, nothing happens.  
-  `( a b c d 4 1 - b c d a )`  
-  `( a b c d 3 1 - a c d b )`  
-  `( a b c d 3 -1 - a d b c )`  
-  `( a b c d -1 1 - b c d a )`
+  `( a b c d 4 1 -- b c d a )`  
+  `( a b c d 3 1 -- a c d b )`  
+  `( a b c d 3 -1 -- a d b c )`  
+  `( a b c d -1 1 -- b c d a )`
 
 # Boolean Operators
 
