@@ -272,4 +272,4 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 # Other
 
 * `#restrict`  
-  A preprocessor flag that separates the main body of code and a restrict expression. This is used by Patternizer's pattern spawner to decide whether a pattern should or should not be spawned. See more in [Stackup](Stackup.md) and [Patternizer](Patternizer.md).
+  A preprocessor flag that separates the main body of code and a restrict expression. This is used by Patternizer's pattern spawner to decide whether a pattern should or should not be spawned. See more in [Stackup](Stackup) and [Patternizer](Patternizer).
