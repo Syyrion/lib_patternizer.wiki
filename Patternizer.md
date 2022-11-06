@@ -45,7 +45,7 @@
 * `Patternizer:send(str, ...)`  
   Compiles and interprets a string directly.
 
-### Pattern Organizer
+### Pattern Spawner
   
 * `Patternizer:disable()`  
   Disables pattern spawning. This is used by `Patternizer.spawn` so direct use of this may cause unexpected behavior.

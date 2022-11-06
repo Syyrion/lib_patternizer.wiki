@@ -100,10 +100,10 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 # Control flow
 
 * `while <statements> end`  
-  Pops a value off the stack. If it's false, skip to the instruction after `end`, otherwise run the statements. When the statements are done, pop another value and perform a check and repeat as described. (This can be used to flush the stack until a 0 is reached.)
+  Pops a value. If it's false, skip to the instruction after `end`, otherwise run the statements. When the statements are done, pop another value and perform a check and repeat as described. (This can be used to flush the stack until a 0 is reached.)
 
 * `for <statements> end`  
-  Same as above but whenever a check is made, the value on top of the stack is duplicated before being popped. When the loop ends, the value on top of the stack is dropped.
+  Duplicates and pops a value. If it's false, drop the value on top of the stack and jump to the instruction after `end`. If it's true, decrement the value by 1 and push it back to the stack and enter the loop. When the statements are done, duplicate and pop another value and repeat as described.
 
 * `if <statements> end`  
   Pops a value. If it's true, the statements are run.
@@ -254,3 +254,8 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 
 * `call:<char>`  
   Creates a function event for the first character after the colon. First, a number is popped to indicate how many arguments the function should recieve. Then that many numbers are popped and saved for later use with the function call. Arguments are passed to the function in the reverse order in which they were popped i.e. the first popped number is the last argument of the called function and vice versa.
+
+# Other
+
+* `#restrict`  
+  A preprocessor flag that separates the main body of code and a restrict expression. This is used by Patternizer's pattern spawner to decide whether a pattern should or should not be spawned. See more in [Stackup](Stackup.md) and [Patternizer](Patternizer.md).
