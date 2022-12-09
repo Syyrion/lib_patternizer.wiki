@@ -1,4 +1,4 @@
-**Patternizer v0.18**
+**Patternizer v0.20**
 
 - [Math](#math)
 - [Stack Operations](#stack-operations)
@@ -112,17 +112,17 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 
 # Control flow
 
-* `while <statements> end`  
-  Pops a value. If it's false, skip to the instruction after `end`, otherwise run the statements. When the statements are done, pop another value and perform a check and repeat as described. (This can be used to flush the stack until a 0 is reached.)
+* `while <body> end`  
+  Pops a value. If it's false, skip to the instruction after `end`, otherwise run body. When the statements are done, pop another value and perform a check and repeat as described.
 
-* `for <statements> end`  
-  Duplicates and pops a value. If it's false, drop the value on top of the stack and jump to the instruction after `end`. If it's true, decrement the value by 1 and push it back to the stack and enter the loop. When the statements are done, duplicate and pop another value and repeat as described.
+* `for <body> end`  
+  Duplicates and pops a value. If it is false, drop the value on top of the stack and jump to the instruction after `end`. If it's true, decrement the value by 1 and push it back to the stack and enter the loop. When the body is done, duplicate and pop another value and repeat as described.
 
-* `if <statements> end`  
-  Pops a value. If it's true, the statements are run.
+* `if <body> end`  
+  Pops a value. If it's true, the body is run.
 
-* `if <statements> else <statements> end`  
-  Pops a value. If it's true, the statements within the first set is run, otherwise the second set is run.
+* `if <body1> else <body2> end`  
+  Pops a value. If it's true, `<body1>` is run, otherwise `<body2>` is run.
 
 * `return`  
   Stops the program. The stack is the output.
@@ -151,13 +151,13 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
   Pushes the absolute pivot to the stack. Initialized to a random side [0, `$sides`).
 
 * `$rel`  
-  Pushes the relative pivot to the stack. Initialized to 0.
+  Pushes the relative pivot to the stack. Initialized to 0. Ranges from [0, `$sides`).
 
 * `$rof`  
-  Pushes the relative offset to the stack. Initialized to 0.
+  Pushes the relative offset to the stack. Initialized to 0. Ranges from [-`$hsides`, `$hsides`)
 
 * `$mirror`  
-  Pushes the mirror value to the stack (either 1 or -1). Initialised to 1 or -1.
+  Pushes the mirror value to the stack. Initialized to 1 or -1.
 
 * `$tolerance`  
   Pushes the tolerance to the stack. Initialized to `Patternizer.tolerance:get()`. The default is 4.
@@ -166,53 +166,34 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 
 ## Positioning
 
-* `rmv`  
-  Pops the top value of the stack and moves the relative pivot by that amount. Also updates the relative offset with the rotational side distance between the new position and old position. (This is not necessarily equal to the argument passed to `rmv`.) This is the preferred method to modify the relative pivot.
-
 * `a`  
-  Pushes the absolute position (for consistency).  
-
-  Equivalent to:
-
-  ```
-  $abs
-  ```
+  Pushes the absolute position. (Identical to `$abs`.)  
 
 * `r`  
   Pushes the true relative position.  
-  
-  Equivalent to:
 
-  ```
-  $abs $rel + $sides %
-  ```
+* `>>`  
+  Used to shift a pivot location that has been pushed to the stack. Pops two values. The first is the amount to shift and the second is the pivot. Pushes the shifted pivot. Acts in the clockwise direction.
+
+* `<<`  
+  Same as above but acts anticlockwise.
+
+* `rmv`  
+  Pops the top value of the stack and moves the relative pivot (`$rel`) by that amount. Also updates the relative offset (`$rof`) with the signed rotational side distance between the new position and old position. (This is not necessarily equal to the argument passed to `rmv`.)
+
+* `amv`  
+  Pops the the stack and moves the relative pivot (`$rel`) to the absolute position (`$abs`) shifted clockwise by the value popped. The relative offset is still updated as usual.
 
 ## Thickness
 
 * `i`  
   Converts units of ideal thickness to absolute thickness.  
 
-  Equivalent to
-  
-  ```
-  $idealth *
-  ```
-
 * `spath`  
-  Pushes the short path thickness.  
-  
-  Equivalent to:
-  ```
-  $rof i
-  ```
+  Pushes the short path thickness. Derived from the relative offset (`$rof`).  
   
 * `lpath`  
-  Pushes the long path thickness.  
-  
-  Equivalent to:
-  ```
-  $sides $rof - i
-  ```
+  Pushes the long path thickness. Derived from the relative offset (`$rof`).  
 
 * `th2s`  
   Converts an absolute thickness value to seconds.
@@ -237,19 +218,8 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 * `thsleep`  
   Accepts a thickness and waits the coresponding amount of seconds.  
 
-  Equivalent to:
-
-  ```
-  th2s sleep
-  ```
-
 * `rsleep`  
   Waits the amount of time it would take for the player to rotate a certain number of revolutions.
-  
-  Equivalent to:
-  ```
-  $sperpr * sleep
-  ```
 
 * `call:<char>`  
   Creates a function event for the first character after the colon. First, a number is popped to indicate how many arguments the function should recieve. Then that many numbers are popped and saved for later use with the function call. Arguments are passed to the function in the reverse order in which they were popped i.e. the first popped number is the last argument of the called function and vice versa.

@@ -23,7 +23,7 @@ This library uses string interpretation to generate patterns. Even complex patte
 
 # Theory
 
-Before going over how the pattern syntax works we need to establish a baseline for how patterns should be represented and constructed. There are varying ways in which this can be done. The method shown here is sufficient for most situations.
+Before going over how the pattern syntax works we need to establish a baseline for how patterns should be represented and constructed. There are various ways in which this can be done. The method shown here is sufficient for most situations.
 
 ## Patterns to Rings
 Almost all [*patterns*](#pattern) can be broken down into the same constituent parts. Take this tunnel for example:
@@ -38,11 +38,11 @@ It can be broken down into three [*rings*](#ring) which are highlighted in diffe
     <img src="images/rings.png" height="300">
 </p>
 
-What is important is that each ring contains walls that have the same thickness. This simplifies pattern creation as we can "stack" each of these rings on top of each other to create the pattern. Note that technically the very large wall on the far left side could be merged into a single wall. However, this is not done as it would introduce uneccessary complexity. By keeping all walls in rings of equal thickness, we can consistently predict how long we need to wait to space each of the rings out appropriately. (There are ways to create rings with differing wall thicknesses but that will not be discussed.)
+What is important is that each ring contains walls that have the same thickness. This simplifies pattern creation as we can "stack" each of these rings on top of each other to create the pattern. Note that technically the very large wall on the far left side could be merged into a single wall. However, this is not done as it would introduce unneccessary complexity. By keeping all walls in rings of equal thickness, we can consistently predict how long we need to wait to space each of the rings out appropriately. (There are ways to create rings with differing wall thicknesses but that will not be discussed.)
 
 ## Rings to Units
 
-Next, each ring can be broken down into walls or gaps. Normally, this is done with a "starting side" or [*pivot*](#pivot) and a loop that "circles" or the shape while spawning walls, but this can be rather tedious to manage. Thus, patternizer provides a more efficient solution: P-Strings.
+Next, each ring can be broken down into walls or gaps. Normally, this is done with a "starting side" or [*pivot*](#pivot) and a loop that "circles" the shape while spawning walls, but this can be rather tedious to manage. Thus, patternizer provides a more efficient solution: P-Strings.
 
 # P-Strings
 
@@ -71,7 +71,7 @@ However, this is not very elegant as we would have to manually specify every wal
 ```
 _|.
 ```
-Any [*group*](#group) placed before the pipe is spawned only once. Any group placed after the pipe is looped indefinitely until the shape is filled. This p-string is almost identical to the one above except that it has the advantage that it generalizes to any side count.
+Any [*group*](#group) placed before the pipe is spawned only once. Any group placed after the pipe is looped indefinitely until the shape is filled. This p-string, when spawned, looks identical to the one above except that it has the advantage that it generalizes to any side count.
 
 Another common ring is the alt-barrage which can be represented as:
 
@@ -83,7 +83,7 @@ Another common ring is the alt-barrage which can be represented as:
     <img src="images/alt.png" height="375">
 </p>
 
-In this example, there are no characters before the pipe which simply means that there is not a non-repeating group.
+In this example, there are no characters before the pipe which means that the entire pattern is repeating.
 
 > **Note:** The pipe is optional. If ommitted, the group is considered non-looping. 
 
@@ -172,7 +172,8 @@ When using Stackup there is a global mirror state which applies to all patterns.
 * P-Strings only communicate the presence or absence of a wall.
 * The pivot and thickness of a ring are always given from an external source.
 * If a division is too small to accomodate all possible characters in a group, the leftover characters are ignored.
-* Only alphanumeric characters, periods, and underscores (`A-Z a-z 0-9 . _`) can be used to spawn walls. The tilde, pipe, plus, and minus (`~ | + -`) characters are reserved for special uses.
+* If a division is too large to accomodate all possible characters in a group, the remaining space is ignored.
+* Only alphanumeric characters, periods, and underscores (`A-Z a-z 0-9 . _`) can be used to spawn walls. The tilde, pipe, plus, and minus (`~ | + -`) characters are reserved.
 
 
 # Definitions

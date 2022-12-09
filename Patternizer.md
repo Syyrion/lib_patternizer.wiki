@@ -55,7 +55,7 @@
 
 * `Patternizer.compile(str)`  
   Converts a Stackup script into a table that can be more easily interpreted by Lua. Returns said table.
-  > **Note:** This is a **function**, NOT a class method. It does not accept a `self` parameter and thus a period should be used instead of a colon when indexing the function. This also implies that all compiled programs are identical, regardless of whatever Patternzer instance generated it. However, the way they are interpreted may differ between instances. 
+  > **Note:** **This is a function**, NOT a class method. It does not accept a `self` parameter and thus a period should be used instead of a colon when indexing the function. This also implies that all compiled programs are identical, regardless of whatever Patternzer instance generated it. However, the way they are interpreted may differ between instances. 
 
 ## Interpreters
 

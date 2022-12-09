@@ -7,7 +7,7 @@
   - [Logic](#logic)
   - [Control Flow](#control-flow)
   - [Patterns](#patterns)
-    - [\#restrict Preprocessor](#restrict-preprocessor)
+    - [#restrict Preprocessor](#restrict-preprocessor)
   - [Lua Interop](#lua-interop)
   - [Comments](#comments)
 
@@ -63,11 +63,15 @@ Initial Stack|Code|Resulting Stack
 | 0 | `if 2 else 3 end` | 3
 | 2.5 1 | `if floor else ceil end` | 2
 
+> **Note:** The loops are dumb. When each iteration is completed, they expect that a condition or index value has been replaced back to the top of the stack. Failing to do so will almost certainly cause unexpected behavior.
+
 ## Patterns
 
-
+TODO
 
 ### \#restrict Preprocessor
+
+TODO
 
 ## Lua Interop
 
