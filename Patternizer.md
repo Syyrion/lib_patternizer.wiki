@@ -48,7 +48,7 @@
 * `Patternizer:unlink(char)`  
   Removes the link between a Lua function and a character.
   
-* `Patternizer:strWall(str, pos, th)`  
+* `Patternizer:strwall(str, pos, th)`  
   Generates a single horizontal row of walls from the pattern string `<str>` at starting at side `<pos>` with thickness `<th>`.
   > **Note:** This method can be called directly without creating a new Patternizer instance. All settings and function character assignments will be default if this is done.
 
@@ -80,10 +80,10 @@
 * `Patternizer:clear()`  
   Removes all patterns from the pattern pool.
 
-* `Patternizer:allow_pattern_repeat`  
+* `Patternizer:allow_pattern_repeat()`  
   Allows patterns to be picked twice in a row from the pattern pool.
 
-* `Patternizer:disable_pattern_repeat`  
+* `Patternizer:disable_pattern_repeat()`  
   Prevents patterns from being picked twoce in a row from the pattern pool.
 
 * `Patternizer:suspend()`  

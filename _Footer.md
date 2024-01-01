@@ -1,1 +1,1 @@
-*The information presented in this wiki is not guaranteed to be wholly accurate. This library is updated often, so the information presented may be a few versions old.*
+*The information presented in this wiki is not guaranteed to be accurate. The information presented may be a few versions old.*
