@@ -1,4 +1,4 @@
-**Patternizer v0.20**
+**Patternizer v0.21**
 
 - [Math](#math)
 - [Stack Operations](#stack-operations)
@@ -11,6 +11,7 @@
   - [Positioning](#positioning)
   - [Thickness](#thickness)
   - [Timeline](#timeline)
+- [Lua Interop](#lua-interop)
 - [Other](#other)
 
 # Math
@@ -44,39 +45,54 @@ For non-communative operations, the operation is performed on the second popped 
 * `abs`  
   Pops a number and pushes the absolute value of that number.
 
+* `sgn`  
+  Pops a number and pushes -1 if the number is negative, 1 if the number is positive and 0 if the number equals 0.
+
 * `rnd`  
   Pops two numbers and picks a random integer within their range. Both inputs must be integers. The number popped first is the upper bound and the second is the lower bound.
 
 # Stack Operations
 
-Before and after snapshots of the stack are shown as `( <before> -- <after> )`
+Before and after snapshots of the stack are shown as `( <before> ) --> ( <after> )`.
 
 * `dup`  
   Duplicates the top value of the stack.  
-  `( a -- a a )`
+  `( a ) --> ( a a )`
 
 * `drop`  
-  Deletes the top value of the stack.  
-  `( a -- )`
+  Discards the top value of the stack.  
+  `( a b ) --> ( b )`
 
 * `swap`  
   Swaps the top two values of the stack.  
-  `( a b -- b a )`
+  `( a b ) --> ( b a )`
 
 * `over`  
   Duplicates the value under the value on top of the stack.  
-  `( a b -- a b a )`
+  `( a b ) --> ( a b a )`
+
+* `raise`  
+  Duplicates a value from a certain depth in the stack.  
+  `( a b c 0 ) --> ( a b c a )`  
+  `( a b c 1 ) --> ( a b c b )`  
+  `( a b c 2 ) --> ( a b c c )`  
+
+* `clone`  
+  Duplicates the entire stack.  
+  `( a b c ) --> ( a b c a b c )`  
 
 * `roll`  
-  Pops two numbers: The first value popped is the number of times to roll the stack and the second is the depth. A negative depth value will start indexing from the bottom of the stack. A negative roll value will roll the stack in the opposite direction. If either argument is 0, nothing happens.  
-  `( a b c d 4 1 -- b c d a )`  
-  `( a b c d 3 1 -- a c d b )`  
-  `( a b c d 3 -1 -- a d b c )`  
-  `( a b c d -1 1 -- b c d a )`
+  > **Note:** This function is rather cumbersome and its use is discouraged. Consider using the raise function instead.
+
+  Pops two numbers: The first value popped is the number of times to roll the stack and the second is the depth. A negative depth value will start indexing from the bottom of the stack. A negative roll value will roll the stack in the opposite direction. If the depth parameter is 0 or 1, or if the times parameter is 0, nothing happens.  
+  `( a b c d 4 1 ) --> ( b c d a )`  
+  `( a b c d 3 1 ) --> ( a c d b )`  
+  `( a b c d 3 -1 ) --> ( a d b c )`  
+  `( a b c d -1 1 ) --> ( b c d a )`
 
 # Boolean Operators
 
-Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
+Boolean operators pop two numbers (except for `not` which pops one) and push 1 if true, 0 if false. Any number that is not 0 is considered as true.
 
 ## Comparison
 
@@ -113,10 +129,10 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 # Control flow
 
 * `while <body> end`  
-  Pops a value. If it's false, skip to the instruction after `end`, otherwise run body. When the statements are done, pop another value and perform a check and repeat as described.
+  Pops a value. If it's false, skip to the instruction after `end`, otherwise run body.
 
 * `for <body> end`  
-  Duplicates and pops a value. If it is false, drop the value on top of the stack and jump to the instruction after `end`. If it's true, decrement the value by 1 and push it back to the stack and enter the loop. When the body is done, duplicate and pop another value and repeat as described.
+  Peeks the top value. If it is false, drop it, and jump to the instruction after `end`. If it's true, decrement the value by 1 enter the loop.
 
 * `if <body> end`  
   Pops a value. If it's true, the body is run.
@@ -154,7 +170,7 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
   Pushes the relative pivot to the stack. Initialized to 0. Ranges from [0, `$sides`).
 
 * `$rof`  
-  Pushes the relative offset to the stack. Initialized to 0. Ranges from [-`$hsides`, `$hsides`)
+  Pushes the relative offset to the stack. Initialized to 0. Ranges from [-`$hsides`, `$hsides`).
 
 * `$mirror`  
   Pushes the mirror value to the stack. Initialized to 1 or -1.
@@ -173,7 +189,7 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
   Pushes the true relative position.  
 
 * `>>`  
-  Used to shift a pivot location that has been pushed to the stack. Pops two values. The first is the amount to shift and the second is the pivot. Pushes the shifted pivot. Acts in the clockwise direction.
+  Used to shift a pivot location that has been pushed to the stack. Pops two values. The first is the amount to shift and the second is the pivot. Rotates pivot by the amount while taking into account mirroring and number of sides. Acts in the clockwise direction.
 
 * `<<`  
   Same as above but acts anticlockwise.
@@ -203,26 +219,39 @@ Boolean operators push 1 if true, 0 if false. Any number that is not 0 is true.
 
 ## Timeline
 
-* `h:<pattern>`  
-  Pops the top two numbers on the stack. The first number is the position; the second is the absolute thickness. Adds a wall creation event to the timeline.
-
 * `t:<pattern>`  
-  Same as above but adds the tolerance value to the thickness.
+  Pops the top two numbers on the stack. The first number is the position; the second is the absolute thickness. The tolerance value is added to the thickness.
+
+* `T:<pattern>`  
+  Same as `t:<pattern>` but does not add the tolerance value to the thickness.
   
 * `p:<pattern>`  
-  Same as above but also delays the timeline by the amount of time it takes for the wall to travel its full thickness. (This delay ignores the tolerance value.) Generally the default choice for generating patterns.
+  Same as `t:<pattern>` but also delays the timeline by the amount of time it takes for the wall to travel its full thickness. (This delay ignores the tolerance value.) Generally the default choice for generating patterns.
+
+* `P:<pattern>`  
+  Same as `p:<pattern>` but does not add the tolerance value to the thickness.
 
 * `sleep`  
-  Accepts a duration in seconds and adds a wait event to the timeline.
+  Pops a duration in seconds and adds a wait event to the timeline.
 
 * `thsleep`  
-  Accepts a thickness and waits the coresponding amount of seconds.  
+  Pops a thickness value and waits the coresponding amount of seconds.  
 
 * `rsleep`  
   Waits the amount of time it would take for the player to rotate a certain number of revolutions.
 
 * `call:<char>`  
+  > **WARNING:** This function is depreciated. Use `#(...)<function>` instead.
+
   Creates a function event for the first character after the colon. First, a number is popped to indicate how many arguments the function should recieve. Then that many numbers are popped and saved for later use with the function call. Arguments are passed to the function in the reverse order in which they were popped i.e. the first popped number is the last argument of the called function and vice versa.
+
+# Lua Interop
+
+* `(<body>)<function>`
+  Calls a Lua `<function>`. Any numbers pushed to the stack while evaluating instructions contained within `<body>` are passed as arguments to `<function>` in the order in which they were pushed. Values returned by `<function>` must be numbers and are pushed to the stack.
+
+* `#(<body>)<function>`
+  Adds a lua function call event to the timeline. Any numbers pushed to the stack while evaluating instructions contained within `<body>` are passed as arguments to `<function>` in the order in which they were pushed. This statement always returns nothing.
 
 # Other
 
