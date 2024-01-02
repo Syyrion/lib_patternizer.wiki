@@ -1,5 +1,5 @@
 <p align="center">    
-    <img src="../images/stackup.png" width="150">
+    <img src="images/stackup.png" width="150">
 </p>
 
 * [Home](Home)
