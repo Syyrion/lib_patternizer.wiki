@@ -1,6 +1,9 @@
-Welcome to the lib_patternizer wiki!
+**Welcome to the lib_patternizer wiki!**
 
-
+## Getting Started
+- [The Stackup Language](Stackup)
+- [Pattern Creation](Patterns)
+- [Scripting](Scripting)
 
 [**Steam Workshop**](https://steamcommunity.com/sharedfiles/filedetails/?id=2759931724)
 

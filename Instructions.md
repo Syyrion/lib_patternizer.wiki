@@ -1,4 +1,4 @@
-**Patternizer v0.21**
+**Patternizer v0.22**
 
 - [Math](#math)
 - [Stack Operations](#stack-operations)
