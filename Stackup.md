@@ -194,7 +194,7 @@ The Patternizer class has two methods of including Lua functions into Stackup pr
 **Linked functions**
 
 ```lua
-Patternizer.link('q', function(side, thickness)
+Patternizer:link('q', function(side, thickness)
    cWall(side, thickness)
    return 1, 2, 3
 end)
@@ -224,7 +224,7 @@ Output
 **Included functions**
 
 ```lua
-Patternizer.include("foo", function(...)
+Patternizer:include("foo", function(...)
    print("hello world", ...)
    return 10, 11, 12
 end)
