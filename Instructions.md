@@ -220,7 +220,7 @@ Boolean operators pop two numbers (except for `not` which pops one) and push 1 i
 ## Timeline
 
 * `t:<pattern>`  
-  Pops the top two numbers on the stack. The first number is the position; the second is the absolute thickness. The tolerance value is added to the thickness.
+  Creates a ring with P-String `<pattern>`. Pops the top two numbers on the stack. The first number is the starting side; the second is the absolute thickness. The tolerance value is added to the thickness. This instruction does not add a wait event to the timeline.
 
 * `T:<pattern>`  
   Same as `t:<pattern>` but does not add the tolerance value to the thickness.

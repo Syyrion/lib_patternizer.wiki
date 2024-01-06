@@ -1,4 +1,8 @@
+[**Next Section: Patterns**](Patterns)
+
+---
 **An introduction to the Stackup language**
+
 
 - [Introduction](#introduction)
 - [Basics](#basics)
@@ -31,7 +35,7 @@ Stacks can also have a third operation called "peek" which reads the value on to
 ## Syntax
 All instructions are delimited by any whitespace; the compiler does not care about whitespace. However, proper indentation is highly recommended as Stackup can look exceptionally confusing when not organized. RPN completely eliminates the need for parentheses so they are reserved for use elsewhere.
 
-There is one exception to the whitespace rule which is the Lua function calling instructions. These statements use parentheses: `(...)` and `#(...)` which don't need to be delimited by whitespace on either side.
+There is one exception to the whitespace rule which is the Lua function calling instructions. These statements use parentheses: `(...)` and `#(...)`, which don't need to be delimited by whitespace on either side.
 
 ### Pushing to the Stack
 Writing a number will push it to the stack. So the code `1 2 3 4` will push the numbers 1, 2, 3, 4 to the stack in that order.
@@ -143,7 +147,7 @@ end
    - **Stack:** ( 2 1 0 )
 
 
-> **Note:** Loops are dumb. When each iteration is completed, they expect that their condition or index value has been replaced back to the top of the stack. Failing to do so will almost certainly cause unexpected behavior.
+> **WARNING:** Loops are dumb. When each iteration is completed, they expect that their condition or index value has been replaced back to the top of the stack. Failing to do so will almost certainly cause unexpected behavior.
 
 While loops will pop a number and only run if it is true. While loops will not push any numbers back to the stack so it is up to the programmer to replace any condition back to the top of the stack.
 
@@ -163,6 +167,8 @@ end
 Stackup scripts can be compiled by passing a string containing the script to `Patternizer.compile(str)`. This is a pure function, not a class method, so all input scripts that are the same will always output identical compiled programs. However, different instances of Patternizer may interpret the same compiled stackup script differently depending on how certain per-instance parameters are set.
 
 Interpretation is done using `Patternizer:interpret(program, ...)`. Any extra numbers passed to this function are pushed to the stack before the program is run. This can be used to give Stackup programs parameters. When the Stackup program is done running, any numbers remaining in the stack are returned by the interpret function. This can be used to get output from the Stackup program.
+
+> **Note:** `over` duplicates the number below the top of the stack and pushes it to the top.
 
 **Example**
 
@@ -244,3 +250,6 @@ Functions can also be called as timeline events using `#()`. The syntax is ident
 
 - `#(0 40)'q'`
 - `#(1 2 3)foo`
+
+---
+[**Next Section: Patterns**](Patterns)

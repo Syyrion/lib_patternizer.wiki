@@ -93,7 +93,7 @@
   Resumes pattern spawning.
 
 * `Patternizer:spawn()`  
-  Spawns a random pattern from the pattern pool as long as it is not disabled due to the timeline containing a pattern events. Patterns cannot be picked twice in a row unless this behavior is disabled.
+  Spawns a random pattern from the pattern pool as long as it is not disabled due to the timeline containing pattern events. Patterns cannot be picked twice in a row unless this behavior is disabled.
 
 ## Timeline
   

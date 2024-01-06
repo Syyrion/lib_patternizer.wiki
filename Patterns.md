@@ -1,3 +1,7 @@
+[**Next Section: Scripting**](Scripting)  
+[**Previous Section: Stackup**](Stackup)
+
+---
 **A discussion on how patterns are created.**
 
 - [Introduction](#introduction)
@@ -42,7 +46,7 @@ What is important is that each ring contains walls that have the same thickness.
 
 ## Rings to Units
 
-Next, each ring can be broken down into walls or gaps. Normally, this is done with a "starting side" or [*pivot*](#pivot) and a loop that "circles" the shape while spawning walls, but this can be rather tedious to manage. Thus, patternizer provides a more efficient solution: P-Strings.
+Next, each ring can be broken down into walls or gaps. Normally, this is done with a "starting side" or [*pivot*](#pivot) and a loop that "circles" the shape while spawning walls, but this can be rather tedious to manage. Patternizer provides a more efficient solution: P-Strings.
 
 # P-Strings
 
@@ -188,3 +192,7 @@ An anchor side from which rings are generated. Stackup uses two: an absolute piv
 A group of characters in a p-string. Can be non-looping or looping, which are separated by a pipe.
 ### *Division*
 The combination of a non-looping and/or looping section in a p-string. Separated by plus or minus characters.
+
+---
+[**Next Section: Scripting**](Scripting)  
+[**Previous Section: Stackup**](Stackup)
