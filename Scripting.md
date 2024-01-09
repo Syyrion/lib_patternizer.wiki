@@ -28,7 +28,7 @@ Walls are spawned by Stackup with the `T:`, `t:`, `P:`, and `p:` instructions. P
 
 ## Behavior
 
-Tolerance is typically a small number that is added to the thickness of a ring to ensure that small seams between consecutive rings remain closed. Seams form because walls move in discrete steps and can only be spawned at discrete time intervals but can be have any thickness. So if the thickness value is not a multiple of the size of this discrete  step, which it almost certainly isn't, a seam will form.
+Tolerance is typically a small number that is added to the thickness of a ring to ensure that small seams between consecutive rings remain closed. Seams form because walls move in discrete steps and can only be spawned at discrete time intervals but can have any thickness. So if the thickness value is not a multiple of the size of this discrete step, which it almost certainly isn't, a seam will form.
 
 The instructions `P:` and `p:` add a wait event to the timeline after the wall spawn event. This wait event lasts just long enough so that the next wall spawn event will happen right at the moment when all previous walls have passed.
 
