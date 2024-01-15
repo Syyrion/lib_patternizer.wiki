@@ -12,7 +12,7 @@
   - [Thickness](#thickness)
   - [Timeline](#timeline)
 - [Lua Interop](#lua-interop)
-- [Other](#other)
+- [Preprocessor](#preprocessor)
 
 # Math
 
@@ -253,7 +253,16 @@ Boolean operators pop two numbers (except for `not` which pops one) and push 1 i
 * `#(<body>)<function>`
   Adds a lua function call event to the timeline. Any numbers pushed to the stack while evaluating instructions contained within `<body>` are passed as arguments to `<function>` in the order in which they were pushed. This statement always returns nothing.
 
-# Other
+# Preprocessor
 
 * `#restrict`  
-  A preprocessor flag that separates the main body of code and a restrict expression. This is used by Patternizer's pattern spawner to decide whether a pattern should or should not be spawned. See more in [Stackup](Stackup) and [Patternizer](Patternizer).
+  If the returned value of this statement is true, the pattern can be spawned.
+
+* `"#abs"`  
+  The returned value of this statement is used for the absolute pivot.
+
+* `"#mirror"`  
+  If the returned value of this statement equals -1, the pattern is mirrored.
+
+* `"#tolerance"`  
+  The returned value of this statement is used for the tolerance value.
