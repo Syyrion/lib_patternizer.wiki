@@ -73,9 +73,9 @@ Before and after snapshots of the stack are shown as `( <before> ) --> ( <after>
 
 * `raise`  
   Duplicates a value from a certain depth in the stack.  
-  `( a b c 0 ) --> ( a b c a )`  
+  `( a b c 0 ) --> ( a b c c )`  
   `( a b c 1 ) --> ( a b c b )`  
-  `( a b c 2 ) --> ( a b c c )`  
+  `( a b c 2 ) --> ( a b c a )`  
 
 * `clone`  
   Duplicates the entire stack.  
