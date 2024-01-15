@@ -247,10 +247,10 @@ Boolean operators pop two numbers (except for `not` which pops one) and push 1 i
 
 # Lua Interop
 
-* `(<body>)<function>`
+* `(<body>)<function>`  
   Calls a Lua `<function>`. Any numbers pushed to the stack while evaluating instructions contained within `<body>` are passed as arguments to `<function>` in the order in which they were pushed. Values returned by `<function>` must be numbers and are pushed to the stack.
 
-* `#(<body>)<function>`
+* `#(<body>)<function>`  
   Adds a lua function call event to the timeline. Any numbers pushed to the stack while evaluating instructions contained within `<body>` are passed as arguments to `<function>` in the order in which they were pushed. This statement always returns nothing.
 
 # Preprocessor
