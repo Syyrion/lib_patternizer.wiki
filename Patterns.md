@@ -111,24 +111,21 @@ Below is a barrage where the gap is on the opposite side of the pivot:
 It would be impossible to produce a generalized solution with a single division, but with two divisions it is possible:
 
 ```
-|.-_|. OR |.+_|.
+|./_|. OR |.+_|.
 ```
 
-Each division divides the shape up as evenly as possible for each group to occupy. Divisions are separated by plus or minus signs. (In this example, it does not matter whether a plus or minus is used but there is a difference between the two that will be discussed later.)
+Each division divides the shape up as evenly as possible for each group to occupy. Divisions are separated by plus signs or slashes. (In this example, it does not matter whether a plus or slash is used but there is a difference between the two that will be discussed later.)
 
 Since the above p-string has two divisions, the shape is divided into two halves: One which goes from 0-2 and the other from 3-5. The first group (`|.`) is interpreted starting at the pivot. This group fills the entire first division with walls. The next group (`_|.`) spawns a gap at side 3 and fills sides 4 and 5 with walls.
 
-<p align="center">
-    <img src="images/divisions.png">
-</p>
 
 ### Division Rounding
 
-Often, it is not possible to divide a shape evenly for divisons to occupy, so they have to be rounded. This rounding behavior can be controlled by choosing to use a plus or minus to separate divisions. In the below examples, a pentagon is divided into two divisions. Whether the first or second division takes the remaining side is decided by the plus or minus.
+Often, it is not possible to divide a shape evenly for divisons to occupy, so they have to be rounded. This rounding behavior can be controlled by choosing to use a plus or slash to separate divisions. In the below examples, a pentagon is divided into two divisions. Whether the first or second division takes the remaining side is decided by the plus or slash.
 
-A minus rounds down, making the first division the smaller of the two.
+A slash rounds down, making the first division the smaller of the two.
 ```
-|.-_|.
+|./_|.
 ```
 <p align="center">
     <img src="images/pentafloor.png" height="375">
@@ -143,7 +140,7 @@ A plus rounds up, making the first division the larger of the two.
     <img src="images/pentaceil.png" height="375">
 </p>
 
-In short, a minus will always shrink the division to its left and grow the division to its right if neccessary. A plus does the opposite.
+In short, a / will always shrink the division to its left and grow the division to its right if neccessary. A plus does the opposite.
 
 ## Mirroring
 
@@ -177,7 +174,8 @@ When using Stackup there is a global mirror state which applies to all patterns.
 * The pivot and thickness of a ring are always given from an external source.
 * If a division is too small to accomodate all possible characters in a group, the leftover characters are ignored.
 * If a division is too large to accomodate all possible characters in a group, the remaining space is ignored.
-* Only alphanumeric characters, periods, and underscores (`A-Z a-z 0-9 . _`) can be used to spawn walls. The tilde, pipe, plus, and minus (`~ | + -`) characters are reserved.
+* Only alphanumeric characters, periods, and underscores (`A-Z a-z 0-9 . _`) can be used to spawn walls. The tilde, pipe, plus, slash, and minus (`~ | + / -`) characters are reserved.
+  > **Note:** The minus sign is equivalent to the slash but its use is discouraged since it can conflict with the Stackup comment syntax.
 
 
 # Definitions
@@ -191,7 +189,7 @@ An anchor side from which rings are generated. Stackup uses two: an absolute piv
 ### *Group*
 A group of characters in a p-string. Can be non-looping or looping, which are separated by a pipe.
 ### *Division*
-The combination of a non-looping and/or looping section in a p-string. Separated by plus or minus characters.
+The combination of a non-looping and/or looping section in a p-string. Separated by plus or slash characters.
 
 ---
 [**Next Section: Scripting**](Scripting)  
