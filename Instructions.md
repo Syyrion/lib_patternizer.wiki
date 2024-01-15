@@ -61,7 +61,7 @@ Before and after snapshots of the stack are shown as `( <before> ) --> ( <after>
 
 * `drop`  
   Discards the top value of the stack.  
-  `( a b ) --> ( b )`
+  `( a b ) --> ( a )`
 
 * `swap`  
   Swaps the top two values of the stack.  
