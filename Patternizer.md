@@ -84,7 +84,7 @@
   Allows patterns to be picked twice in a row from the pattern pool.
 
 * `Patternizer:disable_pattern_repeat()`  
-  Prevents patterns from being picked twoce in a row from the pattern pool.
+  Prevents patterns from being picked twice in a row from the pattern pool.
 
 * `Patternizer:suspend()`  
   Suspends pattern spawning.
