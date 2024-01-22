@@ -55,17 +55,15 @@ For non-communative operations, the operation is performed on the second popped 
 
 Before and after snapshots of the stack are shown as `( <before> ) --> ( <after> )`.
 
-* `dup`  
-  Duplicates the top value of the stack.  
-  `( a ) --> ( a a )`
-
 * `drop`  
   Discards the top value of the stack.  
   `( a b ) --> ( a )`
 
-* `swap`  
-  Swaps the top two values of the stack.  
-  `( a b ) --> ( b a )`
+**Duplicators**
+
+* `dup`  
+  Duplicates the top value of the stack.  
+  `( a ) --> ( a a )`
 
 * `over`  
   Duplicates the value under the value on top of the stack.  
@@ -81,8 +79,19 @@ Before and after snapshots of the stack are shown as `( <before> ) --> ( <after>
   Duplicates the entire stack.  
   `( a b c ) --> ( a b c a b c )`  
 
+**Arrangement**
+
+* `swap`  
+  Swaps the top two values of the stack.
+    
+* `exch`  
+  Swaps the value on top of the stack with another from a certain depth in the stack.  
+  `( a b c 0 ) --> ( a b c )`  
+  `( a b c 1 ) --> ( a c b )`  
+  `( a b c 2 ) --> ( c b a )`
+
 * `roll`  
-  > **Note:** This function is rather cumbersome and its use is discouraged. Consider using the raise function instead.
+  > **Note:** This function is rather cumbersome and its use is discouraged. Consider using the `raise` and `exch` function instead.
 
   Pops two numbers: The first value popped is the number of times to roll the stack and the second is the depth. A negative depth value will start indexing from the bottom of the stack. A negative roll value will roll the stack in the opposite direction. If the depth parameter is 0 or 1, or if the times parameter is 0, nothing happens.  
   `( a b c d 4 1 ) --> ( b c d a )`  
