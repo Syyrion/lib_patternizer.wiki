@@ -250,7 +250,7 @@ Boolean operators pop two numbers (except for `not` which pops one) and push 1 i
   Waits the amount of time it would take for the player to rotate a certain number of revolutions.
 
 * `call:<char>`  
-  > **WARNING:** This function is depreciated. Use `#(...)<function>` instead.
+  > **WARNING:** This function is depreciated. Use `#(<body>)<function>` instead.
 
   Creates a function event for the first character after the colon. First, a number is popped to indicate how many arguments the function should recieve. Then that many numbers are popped and saved for later use with the function call. Arguments are passed to the function in the reverse order in which they were popped i.e. the first popped number is the last argument of the called function and vice versa.
 
@@ -260,7 +260,9 @@ Boolean operators pop two numbers (except for `not` which pops one) and push 1 i
   Calls a Lua `<function>`. Any numbers pushed to the stack while evaluating instructions contained within `<body>` are passed as arguments to `<function>` in the order in which they were pushed. Values returned by `<function>` must be numbers and are pushed to the stack.
 
 * `#(<body>)<function>`  
-  Adds a lua function call event to the timeline. Any numbers pushed to the stack while evaluating instructions contained within `<body>` are passed as arguments to `<function>` in the order in which they were pushed. This statement always returns nothing.
+  Adds a Lua function call event to the timeline. Any numbers pushed to the stack while evaluating instructions contained within `<body>` are passed as arguments to `<function>` in the order in which they were pushed. This statement always returns nothing.
+
+  > **Note:** Linked functions (functions assocoated with characters that are used in P-Strings) can be called with `(<body>)'<char>'` or `#(<body>)'<char>'` where `<char>` is a single character to be called.
 
 # Preprocessor
 
