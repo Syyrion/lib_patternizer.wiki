@@ -264,6 +264,11 @@ Boolean operators pop two numbers (except for `not` which pops one) and push 1 i
 
 # Preprocessor
 
+> **Note:** Only a subset of the instructions above are allowed to be used in these statements:
+> - All [Math](#math) instructions
+> - All [Boolean](#boolean-operators) operators
+> - The [variables](#global-variables) `$sides` and `$hsides`
+
 * `#restrict`  
   If the returned value of this statement is true, the pattern can be spawned.
 
