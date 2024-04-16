@@ -82,7 +82,8 @@ Before and after snapshots of the stack are shown as `( <before> ) --> ( <after>
 **Arrangement**
 
 * `swap`  
-  Swaps the top two values of the stack.
+  Swaps the top two values of the stack.  
+  `( a b ) --> ( b a )`
     
 * `exch`  
   Swaps the value on top of the stack with another from a certain depth in the stack.  
@@ -137,17 +138,22 @@ Boolean operators pop two numbers (except for `not` which pops one) and push 1 i
 
 # Control flow
 
-* `while <body> end`  
-  Pops a value. If it's false, skip to the instruction after `end`, otherwise run body.
+* `<cond> while <block> end`  
+  Pops a value. If it's false, skip to the instruction after `end`, otherwise enter the loop and repeat.
 
-* `for <body> end`  
+* `<cond> for <block> end`  
   Peeks the top value. If it is false, drop it, and jump to the instruction after `end`. If it's true, decrement the value by 1 enter the loop.
 
-* `if <body> end`  
-  Pops a value. If it's true, the body is run.
+* `<cond> if <block> end`  
+  Pops a value. If it's true, `<block>` is run.
 
-* `if <body1> else <body2> end`  
-  Pops a value. If it's true, `<body1>` is run, otherwise `<body2>` is run.
+* `<cond> if <block1> else <block2> end`  
+  Pops a value. If it's true, `<block1>` is run, otherwise `<block2>` is run.
+
+* `endif`  
+  Used to close as many if statements as in a row as possible. Can be used to shorten long if else chains. Stops closing statements once `while`, `for`, or nothing else is found. Must close at least one if or else statement.
+
+  > **Warning:** Using `endif` means all or nothing. If an if-else chain is within another if statement, `endif` will close that outer if statement too!
 
 * `return`  
   Stops the program. The stack is the output.
